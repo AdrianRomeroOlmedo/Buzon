@@ -14,6 +14,19 @@
     @media (min-width:640px){ .pt-grid{grid-template-columns:1fr 1fr;} }
     @media (min-width:960px){ .pt-grid{grid-template-columns:1fr 1fr 1fr;} }
     .proyectos-pie{margin-top:28px;}
+
+    .juego{padding-block:40px;}
+    .juego-tarjeta{
+      display:flex; flex-direction:column; gap:20px; align-items:flex-start;
+      background:var(--surface); border:1px solid var(--line); border-left:4px solid var(--accent);
+      border-radius:14px; padding:24px 28px;
+    }
+    @media (min-width:860px){
+      .juego-tarjeta{flex-direction:row; align-items:center; justify-content:space-between; gap:40px;}
+    }
+    .juego-tarjeta h2{font-size:1.5rem; margin-top:6px;}
+    .juego-tarjeta p{margin:8px 0 0; color:var(--ink-soft); max-width:60ch;}
+    .juego-tarjeta .hero-actions{margin-top:0; flex-shrink:0;}
   </style>
   @endpush
 
@@ -29,6 +42,22 @@
         </div>
       </div>
       <x-redes-sociales />
+    </div>
+  </section>
+
+  <section id="operacion-verdad" class="juego" aria-labelledby="juego-titulo">
+    <div class="wrap">
+      <div class="juego-tarjeta">
+        <div>
+          <span class="kicker">Escape room · Nuevo</span>
+          <h2 id="juego-titulo">Operación Verdad</h2>
+          <p>Ayuda a Vere a recargar su nave detectando bulos. Unos 20 minutos, desde el móvil o el ordenador, individual o en grupo y sin crear cuenta.</p>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-accent" href="{{ route('escape-room') }}">Jugar ahora →</a>
+          <a class="btn btn-ghost" href="{{ route('escape-room.guia-docente') }}">Guía docente</a>
+        </div>
+      </div>
     </div>
   </section>
 
