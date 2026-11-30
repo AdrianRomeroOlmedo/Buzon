@@ -34,6 +34,14 @@ class ExampleTest extends TestCase
         $response->assertSee(route('proyectos.index'));
     }
 
+    public function test_landing_links_to_the_escape_room_and_its_teacher_guide(): void
+    {
+        $this->get('/')
+            ->assertOk()
+            ->assertSee('href="'.route('escape-room').'"', false)
+            ->assertSee('href="'.route('escape-room.guia-docente').'"', false);
+    }
+
     public function test_buzon_and_privacy_pages_use_the_shared_nav(): void
     {
         foreach (['/buzon', '/privacidad'] as $ruta) {

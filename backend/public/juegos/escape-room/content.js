@@ -141,6 +141,14 @@ window.CONTENIDO = {
     nota: "20 minutos, individual o en grupo. No hace falta crear una cuenta.",
   },
 
+  // Enlace a la guía docente, en la portada y en el aviso de datos. Ruta relativa
+  // para que funcione igual en ceutamepreocupa.es y en GitHub Pages.
+  guiaDocente: {
+    pregunta: "¿Eres docente?",
+    texto: "Consulta la guía docente",
+    url: "guia-docente/index.html",
+  },
+
   // ---------------------------------------------------------------------------
   // INTRODUCCIÓN: Vere habla por el enlace, una línea por mensaje.
   // ---------------------------------------------------------------------------

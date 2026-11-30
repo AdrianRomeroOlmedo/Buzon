@@ -29,6 +29,14 @@ class EscapeRoomTest extends TestCase
         }
     }
 
+    public function test_game_links_to_the_teacher_guide(): void
+    {
+        $carpeta = public_path('juegos/escape-room');
+
+        $this->assertMatchesRegularExpression('#guiaDocente:\s*\{[^}]*url:\s*"guia-docente/index\.html"#', file_get_contents("{$carpeta}/content.js"));
+        $this->assertFileExists("{$carpeta}/guia-docente/index.html");
+    }
+
     public function test_static_game_loads_its_content_and_logic(): void
     {
         $carpeta = public_path('juegos/escape-room');

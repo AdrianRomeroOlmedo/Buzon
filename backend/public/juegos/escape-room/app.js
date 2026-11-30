@@ -724,8 +724,15 @@
           },
         }, p.boton, icono('siguiente'))
       ),
-      el('p', { class: 'nota' }, p.nota)
+      el('p', { class: 'nota' }, p.nota),
+      enlaceGuiaDocente()
     );
+  }
+
+  function enlaceGuiaDocente() {
+    const g = C.guiaDocente;
+    if (!g) return null;
+    return el('p', { class: 'nota enlace-guia' }, `${g.pregunta} `, el('a', { href: g.url }, g.texto));
   }
 
   // Aviso de datos: se muestra antes de todo y hay que aceptarlo para jugar.
@@ -741,6 +748,7 @@
       a.parrafos.map((t) => el('p', { class: 'instrucciones' }, t)),
       el('div', { class: 'aviso-datos-columnas' }, lista(a.seGuarda), lista(a.noSeGuarda)),
       a.notas.map((t) => el('p', { class: 'nota' }, t)),
+      enlaceGuiaDocente(),
       el('div', { class: 'acciones' },
         el('button', {
           type: 'button', class: 'boton', 'data-foco': 'aceptar-aviso',
