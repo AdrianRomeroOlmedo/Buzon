@@ -84,6 +84,37 @@ class ProyectoSeeder extends Seeder
                 'destacado' => false,
                 'publicado' => true,
             ],
+            [
+                'slug' => 'operacion-verdad',
+                'titulo' => 'Operación Verdad',
+                'resumen' => 'Escape room digital sobre desinformación: en unos 20 minutos, el alumnado ayuda a Vere a recargar su nave detectando bulos con casos reales verificados.',
+                'descripcion' => <<<'MD'
+                    «Operación Verdad» es un escape room digital para aprender a detectar bulos. Vere tiene la nave averiada en órbita y su reactor solo funciona con información verdadera: quien juega le ayuda desde la Tierra a separar la verdad de los bulos antes de que se agote la batería del enlace.
+
+                    Está pensado para alumnado de Bachillerato y es adaptable a 4.º de ESO, Formación Profesional, Educación de Personas Adultas y grados universitarios de Educación. Se presentó el 30 de noviembre de 2026, Día Internacional de la Ciudad Educadora.
+
+                    ## Cómo se juega
+
+                    - **Unos 20 minutos**, desde el móvil, la tableta o el ordenador.
+                    - **Individual o en grupo**, en clase o en casa, sin crear cuenta.
+                    - **Cuatro módulos**: detectar el bulo, verificar la noticia, clasificar los tipos de desinformación y un cuestionario final.
+                    - **Casos reales verificados**, con enlaces a las fuentes de verificación.
+
+                    ## Para docentes
+
+                    La [guía docente](/escape-room/guia-docente) explica cómo plantear la sesión en el aula, con la guía completa en PDF y una ficha para el alumnado.
+                    MD,
+                'imagen' => null,
+                'linea' => 'educacion',
+                'estado' => 'en-marcha',
+                'fecha_inicio' => '2026-11-30',
+                'fecha_fin' => null,
+                'socios' => 'Universidad de Granada · Ciudad Autónoma de Ceuta',
+                'enlace_url' => '/escape-room',
+                'enlace_texto' => 'Jugar a Operación Verdad',
+                'destacado' => false,
+                'publicado' => true,
+            ],
         ];
 
         foreach ($proyectos as $datos) {
