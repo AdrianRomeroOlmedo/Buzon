@@ -48,6 +48,10 @@
         .pa-etiqueta--curso { background: #f3f4f6; color: #4b5563; }
         .pa-etiqueta--aviso { background: #fef3c7; color: #92400e; }
         .pa-filtro { display: inline-flex; align-items: center; gap: .4rem; font-size: .875rem; color: #374151; }
+        .pa-acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; }
+        .pa-boton { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .9rem; border: 1px solid #d1d5db; border-radius: .375rem; background: #fff; font-size: .875rem; font-weight: 500; color: #374151; }
+        .pa-boton:hover { background: #f9fafb; color: #111827; }
+        .pa-boton:focus-visible { outline: 2px solid #4f46e5; outline-offset: 2px; }
         .pa-vacio { padding: 1.5rem; border: 1px dashed #d1d5db; border-radius: .5rem; text-align: center; color: #6b7280; }
     </style>
 
@@ -151,13 +155,19 @@
                 <section class="pa-tarjeta">
                     <div style="display:flex; flex-wrap:wrap; justify-content:space-between; gap:1rem; align-items:baseline">
                         <h3>Partida a partida</h3>
-                        <form method="GET">
-                            <label class="pa-filtro">
-                                <input type="checkbox" name="finalizadas" value="1" @checked($soloFinalizadas) onchange="this.form.submit()">
-                                Solo finalizadas
-                            </label>
-                            <noscript><button type="submit">Aplicar</button></noscript>
-                        </form>
+                        <div class="pa-acciones">
+                            <form method="GET">
+                                <label class="pa-filtro">
+                                    <input type="checkbox" name="finalizadas" value="1" @checked($soloFinalizadas) onchange="this.form.submit()">
+                                    Solo finalizadas
+                                </label>
+                                <noscript><button type="submit">Aplicar</button></noscript>
+                            </form>
+                            <a class="pa-boton" href="{{ route('admin.escape-room.partidas.exportar', $soloFinalizadas ? ['finalizadas' => 1] : []) }}" download>
+                                <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>
+                                Exportar CSV
+                            </a>
+                        </div>
                     </div>
                     <p class="pa-ayuda">
                         Pulsa en una columna para ordenar. «Fallos» suma respuestas o conexiones incorrectas de todos los módulos y los códigos de activación mal escritos.

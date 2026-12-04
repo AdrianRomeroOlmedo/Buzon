@@ -61,6 +61,8 @@ Route::middleware(['auth', 'verified', 'can:revisar-sugerencias'])->group(functi
         ->name('admin.sugerencias.show');
     Route::get('/escape-room/partidas', [PartidaEscapeRoomAdminController::class, 'index'])
         ->name('admin.escape-room.partidas');
+    Route::get('/escape-room/partidas/exportar', [PartidaEscapeRoomAdminController::class, 'exportar'])
+        ->name('admin.escape-room.partidas.exportar');
     Route::get('/escape-room/opiniones', [OpinionEscapeRoomController::class, 'index'])
         ->name('admin.escape-room.opiniones');
     Route::view('/metricas-ia', 'admin.metricas-ia')->name('admin.metricas-ia');
